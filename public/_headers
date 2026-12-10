@@ -1,0 +1,13 @@
+/sw.js
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: no-cache
+/capture-worklet.js
+  Cache-Control: no-cache
+/assets/*.mjs
+  Content-Type: text/javascript

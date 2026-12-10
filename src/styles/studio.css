@@ -1,0 +1,1037 @@
+/* a voice: a name, and a line that writes itself. it takes all the room it is given */
+.voice {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+}
+.voice-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  min-height: 46px;
+}
+.voice-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 44px;
+  text-align: left;
+  color: inherit;
+}
+.voice .ink {
+  height: 46px;
+  width: auto;
+  max-width: 100%;
+  flex: 0 1 auto;
+}
+.voice.sm .ink {
+  height: 28px;
+}
+.ink path {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.voice-typed {
+  font-size: 22px;
+  font-weight: 640;
+  font-stretch: 94%;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.voice.sm .voice-typed {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.voice-typed.blank {
+  color: var(--tinta-2);
+}
+.voice-typed.and {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--tinta-2);
+  /* the second name gives way with an ellipsis. it never runs under the meter */
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.voice-hint {
+  flex: none;
+  padding: 3px 9px;
+  border: 1px solid var(--raya);
+  border-radius: var(--r);
+  color: var(--tinta);
+}
+.voice-legend {
+  text-align: right;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.voice.sm .voice-legend {
+  display: none;
+}
+.voice-head[hidden] {
+  display: none;
+}
+.voice.sm .voice-head {
+  min-height: 0;
+}
+.voice.sm .voice-name {
+  min-height: 0;
+}
+.voice-clip {
+  color: var(--papel);
+  background: var(--tinta);
+  padding: 2px 7px;
+  border-radius: 3px;
+  margin-right: 10px;
+}
+.voice-trace {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 28px;
+  color: var(--tinta);
+}
+
+/* signing */
+.pad {
+  position: relative;
+  aspect-ratio: 4 / 1;
+  width: 100%;
+  border: 1px solid var(--raya);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.pad::after {
+  content: '';
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 24%;
+  height: 1px;
+  background: var(--raya);
+}
+.pad canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  color: var(--tinta);
+  cursor: crosshair;
+  z-index: 1;
+}
+.pad-hint {
+  position: absolute;
+  left: 20px;
+  bottom: calc(24% + 8px);
+  pointer-events: none;
+}
+
+/* record */
+.recbtn {
+  width: 76px;
+  height: 76px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  flex: none;
+}
+.rec-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--tinta);
+  transition: border-color var(--dur-ui) var(--ease);
+}
+.rec-dot {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--rojo);
+  transition: width var(--dur-scene) var(--ease), height var(--dur-scene) var(--ease), border-radius var(--dur-scene) var(--ease), background var(--dur-ui) var(--ease), transform 100ms var(--ease);
+}
+.recbtn:active:not(:disabled) .rec-dot {
+  transform: scale(0.92);
+}
+.recbtn.on .rec-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+}
+.recbtn.on .rec-ring {
+  border-color: var(--rojo);
+}
+.recbtn.saving .rec-dot {
+  opacity: 0.4;
+}
+.recbtn:disabled:not(.saving) .rec-ring {
+  border-color: var(--raya);
+}
+.recbtn:disabled:not(.saving) .rec-dot {
+  background: var(--raya);
+}
+.recbtn.ro .rec-dot {
+  width: 20px;
+  height: 20px;
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--tinta-2);
+}
+.recbtn.ro .rec-ring {
+  border-color: var(--raya);
+}
+.recbtn.ro.on .rec-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--rojo);
+  box-shadow: none;
+}
+.recbtn.ro.on .rec-ring {
+  border-color: var(--rojo);
+}
+
+/* the studio: lanes fill the screen, the dock holds every control */
+.studio {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.notes {
+  display: grid;
+}
+.banner {
+  border-bottom: 1px solid var(--raya);
+  padding: 8px var(--margin);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14.5px;
+  font-weight: 500;
+  text-align: left;
+  min-height: 48px;
+  width: 100%;
+  background: var(--velo);
+}
+.banner .key {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 14px;
+  flex: none;
+}
+.banner .acts {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+.stagearea {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.stagearea.with-side {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+}
+.stagearea.with-cam {
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 38%);
+}
+/* script, voices and camera: the script keeps its column, the picture sits under the voices at its own shape */
+.stagearea.with-side.with-cam {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.stagearea.with-side.with-cam > .prompter {
+  grid-row: 1 / span 2;
+}
+.stagearea.with-side.with-cam > .cam {
+  aspect-ratio: 16 / 9;
+  max-height: 34vh;
+}
+.stagearea > * + * {
+  border-left: 1px solid var(--raya);
+}
+.lanes {
+  min-height: 0;
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+}
+.lanes > * {
+  padding: 8px var(--margin) 10px;
+  min-height: 0;
+}
+.lanes > * + * {
+  border-top: 1px solid var(--raya);
+}
+.lanes .empty {
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.cam {
+  background: #000;
+  overflow: hidden;
+  position: relative;
+  min-height: 0;
+}
+.cam video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+.cam .legend {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  color: #fff;
+  text-shadow: 0 1px 2px #000;
+}
+.dock {
+  border-top: 1px solid var(--tinta);
+  padding: 12px max(env(safe-area-inset-right), var(--margin)) 12px max(env(safe-area-inset-left), var(--margin));
+  display: grid;
+  /* the clock column is as wide as the clock. a long state line wraps under it, it is never cut and never pushed under the button */
+  grid-template-columns: fit-content(42%) auto minmax(0, 1fr) auto;
+  grid-template-areas: 'time rec marks tools';
+  align-items: center;
+  gap: 10px clamp(14px, 2.4vw, 32px);
+}
+.dock.nomic {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: 'time rec tools';
+}
+.dock.nomic .dock-state {
+  white-space: normal;
+}
+.marks[hidden] {
+  display: none;
+}
+.dock-time {
+  grid-area: time;
+  display: grid;
+  min-width: 0;
+}
+.time {
+  font-size: clamp(44px, 6vw, 76px);
+  font-weight: 520;
+  font-stretch: 78%;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  color: var(--tinta-2);
+  font-variant-numeric: tabular-nums lining-nums;
+  transition: color var(--dur-scene) var(--ease);
+}
+.studio.live .time {
+  color: var(--tinta);
+}
+.dock-state {
+  min-height: 18px;
+}
+.dock-rec {
+  grid-area: rec;
+  display: flex;
+  align-items: center;
+}
+.marks {
+  grid-area: marks;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  max-width: 560px;
+}
+.marks .key {
+  padding: 0 8px;
+  min-height: 54px;
+  white-space: normal;
+  line-height: 1.15;
+  text-align: center;
+}
+.marks .key.hit {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--papel);
+}
+.tools {
+  grid-area: tools;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+/* teleprompter */
+.prompter {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.prompter .text {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  font-size: calc(var(--ps, 36) * 1px);
+  font-weight: 520;
+  font-stretch: 96%;
+  line-height: 1.24;
+  letter-spacing: -0.018em;
+  padding: 6vh var(--margin) 34vh;
+  mask-image: linear-gradient(180deg, #0000, #000 10%, #000 62%, #0000);
+  -webkit-mask-image: linear-gradient(180deg, #0000, #000 10%, #000 62%, #0000);
+}
+.prompter .text p {
+  margin: 0 0 0.8em;
+  max-width: 24em;
+}
+.prompter .text .k {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--tinta-2);
+  margin-bottom: 4px;
+}
+.prompter .ctl {
+  display: flex;
+  gap: 6px 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 8px var(--margin);
+  border-top: 1px solid var(--raya);
+}
+.prompter .ctl label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 130px;
+  min-width: 120px;
+}
+.studio.focus .stagearea {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.studio.focus .stagearea > .prompter {
+  grid-area: 1 / 1;
+}
+.studio.focus .lanes,
+.studio.focus .callwrap,
+.studio.focus .cam {
+  display: none;
+}
+
+/* who records today */
+.modes {
+  display: grid;
+  border: 1px solid var(--raya);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.mode {
+  text-align: left;
+  padding: 14px 18px;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 0 16px;
+  align-items: center;
+  transition: background var(--dur-ui) var(--ease), color var(--dur-ui) var(--ease);
+}
+.mode + .mode {
+  border-top: 1px solid var(--raya);
+}
+.mode:focus-visible {
+  outline-offset: -3px;
+}
+.mode[aria-pressed='true'] {
+  background: var(--tinta);
+  color: var(--papel);
+}
+.mode[aria-pressed='true'] .muted {
+  color: color-mix(in srgb, var(--papel) 72%, var(--tinta));
+}
+.mode b {
+  font-size: 18px;
+  font-weight: 640;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+.mode .muted {
+  font-size: 14px;
+  line-height: 1.38;
+  grid-column: 2;
+}
+.mode svg {
+  grid-row: 1 / span 2;
+  width: 56px;
+  height: 40px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+}
+.mode svg circle {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* sound check */
+.readout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  border: 1px solid var(--raya);
+  border-radius: var(--r);
+}
+.readout div {
+  display: grid;
+  padding: 10px 14px;
+  border-left: 1px solid var(--raya);
+  margin-left: -1px;
+}
+.readout .data {
+  font-size: 26px;
+  font-weight: 600;
+  font-stretch: 86%;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.phrase {
+  font-size: clamp(22px, 2.7vw, 28px);
+  font-weight: 600;
+  font-stretch: 96%;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.advice {
+  display: grid;
+  gap: 6px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.advice li {
+  padding-left: 18px;
+  position: relative;
+}
+.advice li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 9px;
+  height: 1.5px;
+  background: var(--tinta);
+}
+.count {
+  height: 2px;
+  background: var(--raya);
+  overflow: hidden;
+}
+.count i {
+  display: block;
+  height: 100%;
+  background: var(--tinta);
+  transform-origin: left;
+}
+
+/* session */
+.qr {
+  width: 148px;
+  height: 148px;
+  flex: none;
+}
+.linkbox {
+  font-size: 14.5px;
+  border: 1px solid var(--raya);
+  border-radius: var(--r);
+  padding: 11px 13px;
+  overflow-wrap: anywhere;
+  user-select: all;
+  -webkit-user-select: all;
+}
+.people {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.people li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  min-height: 48px;
+  border-top: 1px solid var(--raya);
+  padding: 4px 0;
+}
+.chat {
+  display: grid;
+  gap: 8px;
+}
+.chat-lines {
+  max-height: 140px;
+  overflow-y: auto;
+  display: grid;
+  gap: 3px;
+  font-size: 15px;
+}
+.chat-lines b {
+  font-weight: 650;
+  margin-right: 4px;
+}
+.sendline {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.prep {
+  height: 100%;
+  overflow-y: auto;
+  display: grid;
+  gap: var(--gap);
+  align-content: start;
+  justify-items: start;
+  padding-block: clamp(18px, 4vh, 40px);
+}
+.prep > * {
+  width: min(600px, 100%);
+}
+.prep .voice {
+  height: 150px;
+  border-block: 1px solid var(--raya);
+  padding: 6px 0;
+}
+
+@media (max-width: 980px) {
+  .dock {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'time rec' 'marks marks' 'tools tools';
+  }
+  .dock.nomic {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'time rec' 'tools tools';
+  }
+  .marks {
+    max-width: none;
+  }
+  .tools {
+    justify-content: space-between;
+  }
+  /* a tall screen. the script, when open, takes the room; the voices become a strip under it and the camera a thumbnail in that strip */
+  .stagearea {
+    --strip: clamp(104px, 13.5vh, 160px);
+  }
+  .stagearea.with-side,
+  .stagearea.with-cam,
+  .stagearea.with-side.with-cam {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .stagearea.with-cam > .cam {
+    aspect-ratio: 16 / 9;
+    max-height: 42vh;
+  }
+  .stagearea.with-side > .lanes {
+    grid-auto-rows: var(--strip);
+  }
+  .stagearea.with-side.with-cam {
+    grid-template-columns: minmax(0, 1fr) calc(var(--strip) * 16 / 9);
+  }
+  .stagearea.with-side.with-cam > .prompter {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+  .stagearea.with-side.with-cam > .cam {
+    aspect-ratio: auto;
+    max-height: none;
+  }
+  /* a call beside the script shares the height with it */
+  .stagearea.with-side:has(> .callwrap) {
+    grid-template-rows: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .stagearea {
+    --strip: 72px;
+  }
+}
+@media (max-width: 520px) {
+  .time {
+    font-size: 40px;
+  }
+  .marks .key {
+    font-size: 13.5px;
+    min-height: 48px;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .time {
+    font-size: 40px;
+  }
+  .recbtn {
+    width: 60px;
+    height: 60px;
+  }
+  .rec-dot {
+    width: 44px;
+    height: 44px;
+  }
+  .marks .key {
+    min-height: 44px;
+  }
+}
+
+/* the call: one tile per person, hairlines between them, no chrome */
+.callwrap {
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.callwrap.with-chat {
+  grid-template-columns: minmax(0, 1fr) clamp(260px, 30%, 360px);
+}
+.callwrap > * + * {
+  border-left: 1px solid var(--raya);
+}
+.call {
+  min-height: 0;
+  min-width: 0;
+  height: 100%;
+  display: grid;
+  gap: 1px;
+  background: var(--raya);
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: minmax(0, 1fr);
+}
+.call.n2,
+.call.n3,
+.call.n4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.call.n3 > :first-child {
+  grid-row: span 2;
+}
+.call.n5,
+.call.n6 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+/* the grid follows the shape of the room the call is given, not of the screen: beside an open script the room is tall even on a wide iPad */
+.callroom {
+  min-height: 0;
+  min-width: 0;
+  height: 100%;
+  container: call / size;
+}
+/* two people: one above the other until the room is clearly wider than tall. that keeps each picture closest to its own shape */
+@container call (max-aspect-ratio: 7/5) {
+  .call.n2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container call (max-aspect-ratio: 1/1) {
+  .call.n3 > :first-child {
+    grid-row: auto;
+    grid-column: span 2;
+  }
+  .call.n5,
+  .call.n6 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.tile {
+  background: var(--papel);
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  position: relative;
+}
+.tile.pic {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.tile-video {
+  position: relative;
+  min-height: 0;
+  background: #0c0c0c;
+  overflow: hidden;
+}
+.tile-video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tile-video video.mirror {
+  transform: scaleX(-1);
+}
+/* camera off: the person is their line, as large as the tile */
+.tile > .voice {
+  padding: 8px var(--margin) 10px;
+}
+/* camera on: the name and a short line sit under the picture */
+.tile.pic > .voice {
+  grid-template-rows: none;
+  grid-template-columns: minmax(0, auto) minmax(60px, 1fr);
+  align-items: center;
+  gap: 16px;
+  height: 58px;
+  padding: 0 var(--margin);
+  border-top: 2px solid transparent;
+  transition: border-color var(--dur-ui) var(--ease);
+}
+.tile.pic.speaking > .voice {
+  border-top-color: var(--tinta);
+}
+.tile.pic .voice-head {
+  min-height: 0;
+}
+.tile.pic .voice-name {
+  min-height: 44px;
+}
+.tile.pic .voice-typed {
+  font-size: 17px;
+  font-weight: 620;
+}
+.tile.pic .voice .ink {
+  height: 32px;
+}
+.tile.pic .voice-hint,
+.tile.pic .voice-legend {
+  display: none;
+}
+.tile.pic .voice-trace {
+  height: 40px;
+  min-height: 0;
+}
+.tile-chips {
+  position: absolute;
+  top: 12px;
+  right: max(12px, calc(var(--margin) - 6px));
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 70%;
+  pointer-events: none;
+}
+.tile:not(.pic) .tile-chips {
+  top: 46px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 26px;
+  padding: 0 9px;
+  background: var(--papel);
+  color: var(--tinta);
+  border: 1px solid var(--raya);
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.tile.pic .chip {
+  border-color: transparent;
+}
+.chip.rec i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--rojo);
+}
+.tile.invite {
+  overflow-y: auto;
+  padding: clamp(18px, 3vw, 36px) var(--margin);
+  display: flex;
+  align-items: center;
+}
+.tile.invite > * {
+  margin-block: auto;
+}
+.invite-panel {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  max-width: 520px;
+}
+.invite-panel .field {
+  width: 100%;
+}
+.invite-way {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  width: 100%;
+}
+.sheet .invite-panel {
+  max-width: none;
+}
+.sheet .invite-panel .title {
+  display: none;
+}
+/* messages beside the call */
+.sidepanel {
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+}
+.sidepanel .chat {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 0;
+  padding: 6px var(--margin) 14px 16px;
+  gap: 10px;
+}
+.sidepanel .chat-lines {
+  max-height: none;
+  align-content: end;
+}
+.chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+.chat-lines p {
+  display: grid;
+  padding: 5px 0;
+  overflow-wrap: anywhere;
+}
+.chat-lines p b {
+  font-size: 12.5px;
+  color: var(--tinta-2);
+  font-weight: 600;
+}
+/* call controls in the dock. how the bar is laid out lives with the skin, in c.css */
+.callctl {
+  display: flex;
+  gap: 6px;
+}
+.waiting {
+  font-weight: 600;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+}
+/* green room: yourself on one side, the few things to decide on the other */
+.green {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(340px, 1fr);
+}
+.green > * {
+  min-height: 0;
+  min-width: 0;
+}
+.green > .callroom {
+  border-right: 1px solid var(--raya);
+}
+.green .form {
+  display: grid;
+  gap: var(--gap);
+  align-content: start;
+  padding-block: clamp(18px, 4vh, 40px) 0;
+}
+.green .form .toggle + .toggle {
+  margin-top: 6px;
+}
+/* the way in never scrolls out of reach */
+.green .form > .row:last-child {
+  position: sticky;
+  bottom: 0;
+  background: var(--papel);
+  padding-block: 12px max(14px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--raya);
+  margin-inline: calc(var(--margin) * -1);
+  padding-inline: var(--margin);
+}
+@media (max-width: 980px) {
+  .callwrap.with-chat {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+  .callwrap > * + * {
+    border-left: 0;
+    border-top: 1px solid var(--raya);
+  }
+  .green {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(200px, 40%) minmax(0, 1fr);
+  }
+  .green > .callroom {
+    border-right: 0;
+    border-bottom: 1px solid var(--raya);
+  }
+}
+@media (max-width: 520px) {
+  .invite-way {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* finish */
+@keyframes rec-pulse {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--rojo) 34%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 18px transparent;
+  }
+}
+.recbtn.on:not(.ro) .rec-ring {
+  animation: rec-pulse 1.9s var(--ease) infinite;
+}
+.tile.pic .chip {
+  background: color-mix(in srgb, var(--papel) 80%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+.tile-video::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05);
+}
+/* someone at the door is the one thing that cannot be missed */
+.banner[role='alert'] {
+  background: var(--tinta);
+  color: var(--papel);
+  border-bottom-color: var(--tinta);
+  font-size: 16px;
+  font-weight: 600;
+  min-height: 60px;
+}
+.banner[role='alert'] .key {
+  min-height: 44px;
+  padding: 0 18px;
+  color: var(--papel);
+  border-color: color-mix(in srgb, var(--papel) 40%, var(--tinta));
+}
+.banner[role='alert'] .key.solid {
+  background: var(--papel);
+  border-color: var(--papel);
+  color: var(--tinta);
+}
+@media (prefers-reduced-motion: reduce) {
+  .recbtn.on:not(.ro) .rec-ring {
+    animation: none;
+  }
+}
+

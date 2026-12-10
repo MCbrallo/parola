@@ -1,0 +1,18 @@
+name = "parola-relay"
+main = "worker.js"
+compatibility_date = "2025-06-01"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]
+
+# After the first deploy, limit the relay to the app:
+# [vars]
+# ORIGINS = "https://your-app.example"
+
+# [vars]
+# ORIGINS = "https://parola-studio.pages.dev,https://parola-studio.netlify.app"

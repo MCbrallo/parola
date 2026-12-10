@@ -1,0 +1,3557 @@
+/* The chosen look. Light and calm. Soft cards, one thing per card, each voice in its own colour. */
+:root,
+:root[data-theme='light'] {
+  --papel: #f2f2f5;
+  --card: #ffffff;
+  --tinta: #1c1c1e;
+  --tinta-2: #6c6c75;
+  --raya: #e3e3e9;
+  --velo: #f2f2f5;
+  --velo-2: #e8e8ee;
+  --rojo: #ff3b30;
+  /* red for words. the same red, dark enough to read on the light greys */
+  --rojo-txt: #d70015;
+  --r: 14px;
+  --lift: 0 8px 30px rgb(20 20 40 / 0.07);
+  --lift-2: 0 10px 40px rgb(20 20 40 / 0.1);
+  --font: 'Figtree Variable', 'Figtree', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --margin: clamp(16px, 2.4vw, 28px);
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --papel: #111113;
+  --card: #1d1d20;
+  --tinta: #f3f3f5;
+  --tinta-2: #a0a0aa;
+  --raya: #2e2e34;
+  --velo: #27272b;
+  --velo-2: #313137;
+  --rojo: #ff453a;
+  --rojo-txt: #ff6961;
+  --lift: 0 8px 30px rgb(0 0 0 / 0.35);
+  --lift-2: 0 10px 40px rgb(0 0 0 / 0.45);
+  color-scheme: dark;
+}
+html,
+body {
+  font-family: var(--font);
+  font-stretch: normal;
+}
+body::after,
+.wordmark::after {
+  display: none;
+}
+.field > .legend,
+h2.legend,
+h3.legend,
+.cap {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.legend {
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.title {
+  font-stretch: normal;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.wordmark {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* controls */
+.key {
+  border-radius: 999px;
+  background: var(--card);
+  border-color: var(--raya);
+  font-weight: 600;
+  gap: 8px;
+}
+.key.big {
+  border-radius: 999px;
+}
+.key.solid,
+.key[aria-pressed='true'],
+.key.quiet[aria-pressed='true'] {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--card);
+}
+.key.quiet {
+  background: none;
+  border-color: transparent;
+}
+.dock .key:not(.solid):not([aria-pressed='true']),
+.sheet .key:not(.solid):not([aria-pressed='true']),
+.lanes .key:not(.solid):not([aria-pressed='true']),
+.tile .key:not(.solid):not([aria-pressed='true']) {
+  background: var(--velo);
+  border-color: transparent;
+}
+.dock .key.quiet:not([aria-pressed='true']),
+.sheet .key.quiet:not([aria-pressed='true']) {
+  background: none;
+}
+.field input,
+.field textarea,
+.field select,
+.input {
+  background-color: var(--card);
+  border-radius: 14px;
+}
+.sheet {
+  background: var(--card);
+  border: 0;
+  border-radius: 28px;
+}
+.sheet .field input,
+.sheet .field select,
+.sheet .field textarea {
+  background-color: var(--velo);
+  border-color: transparent;
+}
+.set-h {
+  margin: 6px 0 -6px;
+  color: var(--tinta);
+  font-size: 15px !important;
+  font-weight: 700 !important;
+}
+.notice {
+  background: var(--card);
+  border: 0;
+  border-radius: 16px;
+  box-shadow: var(--lift);
+}
+
+/* shell: a rail on the left when you are inside an episode */
+.top {
+  border-bottom: 0;
+  min-height: 66px;
+  display: flex;
+  justify-content: space-between;
+}
+.top .ep {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--tinta);
+}
+.saved {
+  background: var(--card);
+  border-radius: 999px;
+  padding: 0 14px;
+  box-shadow: 0 2px 10px rgb(20 20 40 / 0.06);
+  font-weight: 600;
+  min-height: 44px;
+}
+.shell.railed {
+  grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.rail {
+  grid-row: 1 / -1;
+  margin: 16px 0 16px max(16px, env(safe-area-inset-left));
+  background: var(--card);
+  border-radius: 26px;
+  box-shadow: var(--lift);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0;
+  gap: 6px;
+}
+.rail .wordmark {
+  font-size: 14px;
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+.rail-item,
+.rail .stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 68px;
+  min-height: 58px;
+  padding: 8px 0;
+  border-radius: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--tinta-2);
+  text-decoration: none;
+  transition: background var(--dur-ui) var(--ease), color var(--dur-ui) var(--ease);
+}
+.rail .stage[aria-current='page'] {
+  background: var(--tinta);
+  color: var(--card);
+  font-weight: 600;
+}
+.rail .stage[aria-current='page']::after {
+  display: none;
+}
+.rail [aria-disabled='true'] {
+  opacity: 0.32;
+  pointer-events: none;
+}
+@media (max-width: 820px), (orientation: portrait) {
+  .shell.railed {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+  .rail {
+    grid-row: auto;
+    flex-direction: row;
+    justify-content: space-between;
+    margin: 10px var(--margin) 0;
+    padding: 6px 12px;
+    border-radius: 22px;
+  }
+  .rail .wordmark {
+    margin: 0 6px 0 4px;
+  }
+  .rail-item,
+  .rail .stage {
+    width: auto;
+    flex: 1;
+    min-height: 52px;
+  }
+  .top {
+    min-height: 54px;
+  }
+}
+
+/* library */
+.library {
+  padding-bottom: 28px;
+}
+.lib-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 0 18px;
+}
+.lib-head .title {
+  font-size: clamp(28px, 3.4vw, 40px);
+}
+.eps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 16px;
+}
+.eps li,
+.eps li:last-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 84px;
+  gap: 12px;
+  background: var(--card);
+  border: 0;
+  border-radius: 26px;
+  box-shadow: var(--lift);
+  padding: 20px 20px 16px 22px;
+}
+.eps li:hover,
+.eps li:has(a:active) {
+  background: var(--card);
+}
+.eps a {
+  padding: 0;
+  gap: 4px;
+}
+.ep-title {
+  font-size: 19px;
+  font-weight: 700;
+  font-stretch: normal;
+  letter-spacing: -0.02em;
+  white-space: normal;
+}
+.ep-title .go {
+  display: none;
+}
+.ep-wave {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  height: 84px;
+  display: block;
+}
+.eps li > .key {
+  align-self: start;
+  background: var(--velo);
+  min-height: 44px;
+  font-size: 13px;
+}
+.lib-empty {
+  background: var(--card);
+  border-radius: 26px;
+  box-shadow: var(--lift);
+  padding: clamp(22px, 3vw, 34px);
+  display: grid;
+  gap: 22px;
+}
+.lib-empty .title {
+  font-size: 22px;
+}
+.how li + li {
+  border-left-color: var(--raya);
+}
+.foot-note {
+  margin-top: 18px;
+}
+
+/* studio */
+.studio {
+  position: relative;
+  padding: 0 var(--margin) 18px;
+  gap: 14px;
+}
+.notes {
+  gap: 10px;
+}
+.banner {
+  border: 0;
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: var(--lift);
+  padding: 10px 18px;
+}
+.banner[role='alert'] {
+  border-radius: 18px;
+}
+.banner[role='alert'] .key {
+  background: none;
+}
+.banner[role='alert'] .key.solid {
+  background: var(--papel);
+}
+.stagearea {
+  gap: 14px;
+}
+.stagearea > * + *,
+.callwrap > * + *,
+.lanes > * + * {
+  border: 0;
+}
+.lanes {
+  gap: 14px;
+}
+.lanes > * {
+  background: var(--card);
+  border-radius: 26px;
+  box-shadow: var(--lift);
+  padding: 18px 24px 12px;
+  overflow: hidden;
+}
+.voice-head {
+  gap: 14px;
+  justify-content: flex-start;
+}
+.voice-name {
+  flex: 1 1 auto;
+}
+.voice-name::before {
+  content: '';
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--vc) 16%, var(--card));
+  box-shadow: inset 0 0 0 2px var(--vc);
+}
+.voice.sm .voice-name::before {
+  width: 20px;
+  height: 20px;
+}
+.voice-typed {
+  font-size: 18px;
+  font-weight: 700;
+  font-stretch: normal;
+  letter-spacing: -0.015em;
+}
+.voice .ink {
+  height: 34px;
+}
+.voice-hint {
+  border: 0;
+  background: var(--velo);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+.vmeter {
+  width: clamp(90px, 16vw, 180px);
+  height: 8px;
+  flex: none;
+  border-radius: 4px;
+  background: var(--velo-2);
+  overflow: hidden;
+}
+.vmeter i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--vc);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 90ms linear;
+}
+.vdb {
+  width: 54px;
+  flex: none;
+  font-size: 13px;
+  color: var(--tinta-2);
+}
+.voice-legend {
+  flex: 0 1 auto;
+  max-width: 34%;
+}
+.voice-clip {
+  background: var(--rojo);
+  color: #fff;
+  border-radius: 999px;
+}
+.voice-trace {
+  color: var(--vc);
+}
+.cam,
+.prompter,
+.sidepanel {
+  background: var(--card);
+  border-radius: 26px;
+  box-shadow: var(--lift);
+  overflow: hidden;
+}
+.cam {
+  background: #0c0c0c;
+}
+.no-mirror video {
+  transform: none !important;
+}
+.countdown {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  font-size: clamp(140px, 26vw, 260px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: var(--tinta);
+  background: color-mix(in srgb, var(--papel) 72%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-radius: 26px;
+}
+.dock {
+  background: var(--card);
+  border: 0;
+  border-radius: 30px;
+  box-shadow: var(--lift-2);
+  padding: 14px 24px;
+}
+.time {
+  font-size: clamp(32px, 3.6vw, 42px);
+  font-weight: 700;
+  font-stretch: normal;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--tinta);
+}
+.recbtn {
+  width: 72px;
+  height: 72px;
+}
+.rec-ring {
+  border: 0;
+  background: var(--rojo);
+  box-shadow: 0 8px 22px rgb(255 59 48 / 0.35);
+}
+.rec-dot,
+.recbtn.on .rec-dot {
+  z-index: 1;
+  background: #fff;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+.recbtn.on .rec-dot {
+  border-radius: 7px;
+}
+.recbtn:disabled:not(.saving) .rec-ring {
+  background: var(--velo-2);
+  box-shadow: none;
+}
+.recbtn.ro .rec-ring {
+  background: var(--velo-2);
+  box-shadow: none;
+}
+.recbtn.ro.on .rec-ring {
+  background: var(--rojo);
+}
+.recbtn.ro .rec-dot {
+  background: var(--card);
+}
+.marks .key {
+  min-height: 50px;
+  white-space: nowrap;
+  padding: 0 12px;
+}
+.marks .key.hit {
+  background: var(--tinta);
+  color: var(--card);
+}
+.callctl .key {
+  min-height: 50px;
+}
+
+/* the call: every person is a card, face on top, voice underneath */
+.call {
+  gap: 14px;
+  background: none;
+}
+.callwrap {
+  gap: 14px;
+}
+.tile {
+  background: var(--card);
+  border-radius: 26px;
+  box-shadow: var(--lift);
+  overflow: hidden;
+}
+.tile > .voice {
+  padding: 18px 24px 12px;
+}
+.tile.pic > .voice {
+  height: 66px;
+  padding: 0 20px;
+  border-top: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.tile.pic .voice-trace {
+  display: none;
+}
+.tile.pic .voice-name::before {
+  width: 30px;
+  height: 30px;
+  transition: box-shadow var(--dur-ui) var(--ease);
+}
+.tile.pic.speaking .voice-name::before {
+  box-shadow: inset 0 0 0 2px var(--vc), 0 0 0 5px color-mix(in srgb, var(--vc) 30%, transparent);
+}
+.tile.pic .vmeter {
+  display: block;
+}
+.chip,
+.tile.pic .chip {
+  border: 0;
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.14);
+}
+.tile:not(.pic) .tile-chips {
+  top: 66px;
+}
+.sidepanel .chat {
+  padding: 10px 18px 16px;
+}
+.green {
+  gap: 14px;
+  padding: 0 var(--margin) 18px;
+}
+.green > .callroom {
+  border: 0;
+}
+.green .form {
+  background: var(--card);
+  border-radius: 26px;
+  box-shadow: var(--lift);
+  padding-inline: 24px;
+}
+.green .form > .row:last-child {
+  border-top-color: var(--raya);
+  background: var(--card);
+  margin-inline: -24px;
+  padding-inline: 24px;
+  border-radius: 0 0 26px 26px;
+}
+
+/* editor */
+canvas.wave {
+  background: var(--card);
+  border-radius: 26px;
+}
+@media (max-width: 980px) {
+  .dock {
+    border-radius: 26px;
+    padding: 14px 18px;
+  }
+}
+
+/* editor: the timeline is one card, the transport another */
+.editor {
+  padding: 0 var(--margin) 18px;
+  gap: 14px;
+}
+.timeline {
+  background: var(--card);
+  border-radius: 26px;
+  box-shadow: var(--lift);
+  overflow: hidden;
+}
+canvas.wave {
+  border-radius: 0;
+}
+/* something could not be saved, said outside the studio */
+.floatnote {
+  position: fixed;
+  z-index: 25;
+  top: calc(env(safe-area-inset-top) + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(620px, calc(100vw - 2 * var(--margin)));
+}
+/* a word above the timeline while a track is still arriving */
+.editor.noted {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.editor > .notice {
+  margin: 0;
+}
+/* recordings left on this device by an earlier visit to the same session */
+.notice.earlier {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+  justify-content: space-between;
+}
+.lanehead .head {
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+  border-radius: 999px;
+}
+.playbtn {
+  background: var(--tinta);
+  color: var(--card);
+  border: 0;
+}
+.dock.edit .time {
+  font-size: clamp(32px, 3.6vw, 42px);
+}
+.zoombar .zoom {
+  background: var(--card);
+  border-radius: 999px;
+  box-shadow: 0 2px 10px rgb(20 20 40 / 0.1);
+  overflow: hidden;
+}
+/* a call while recording: the camera cannot change, so its button steps aside and the marks get the room */
+.studio.live .callctl .key:nth-child(2) {
+  display: none;
+}
+/* script and publish: the page is paper on the grey desk */
+.guion,
+.pub {
+  padding: 0 var(--margin) 18px;
+  gap: 14px;
+}
+.guion > *,
+.pub > * {
+  background: var(--card);
+  border-radius: 26px;
+  box-shadow: var(--lift);
+  border: 0 !important;
+}
+.voice-name {
+  /* a long name, or two names, shrink with an ellipsis. the meter and the legend keep their place */
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 62%;
+}
+.vmeter {
+  flex: 1 1 60px;
+  max-width: 180px;
+  min-width: 40px;
+  width: auto;
+}
+.voice-legend {
+  /* the name of the device gives way long before a person's name does */
+  flex: 0 20 auto;
+  min-width: 64px;
+  max-width: 34%;
+  margin-left: auto;
+}
+/* the play glyph sits on the dark disc, so it takes the card colour */
+.playbtn span {
+  background: var(--card);
+}
+.playbtn:active {
+  background: var(--tinta);
+  opacity: 0.82;
+}
+/* a signature keeps its width beside the typed name */
+.voice .ink {
+  flex: none;
+}
+
+/* ---- time, documents, the room before recording ---- */
+:root,
+:root[data-theme='light'] {
+  --warn: #a85a00;
+  --over: #c4221b;
+}
+:root[data-theme='dark'] {
+  --warn: #ffb340;
+  --over: #ff7067;
+}
+.startwith {
+  display: grid;
+  gap: 4px 18px;
+}
+.startwith .legend {
+  grid-column: 1 / -1;
+  margin: 0 0 2px;
+}
+@media (min-width: 620px) {
+  .startwith {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+/* the clock against the goal, under the timer */
+.dock-goal {
+  display: flex;
+  align-items: center;
+  gap: 4px 9px;
+  margin-top: 7px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.dock-goal i {
+  display: block;
+  width: 84px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--velo-2);
+  overflow: hidden;
+}
+.dock-goal i b {
+  display: block;
+  height: 100%;
+  background: var(--tinta);
+  transform-origin: left;
+}
+.dock-goal .data {
+  font-weight: 700;
+}
+.dock-goal.warn .data {
+  color: var(--warn);
+}
+.dock-goal.warn i b {
+  background: var(--warn);
+}
+.dock-goal.over .data {
+  color: var(--over);
+}
+.dock-goal.over i b {
+  background: var(--over);
+}
+/* teleprompter */
+.prompter {
+  display: flex;
+  flex-direction: column;
+}
+.phead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+  padding: 14px var(--margin) 4px;
+}
+.ptabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  scrollbar-width: none;
+  /* long names run past the edge. the fade says there is more to scroll to */
+  padding-right: 34px;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 34px), #0000);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 34px), #0000);
+}
+.ptabs::-webkit-scrollbar {
+  display: none;
+}
+.ptab {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--velo);
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+  max-width: 210px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: none;
+}
+.ptab[aria-selected='true'] {
+  background: var(--tinta);
+  color: var(--card);
+}
+.pcoach {
+  position: relative;
+  display: flex;
+  gap: 4px 12px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  padding: 9px 14px 13px;
+  border-radius: 14px;
+  background: var(--velo);
+  overflow: hidden;
+  font-size: 14px;
+  flex: 0 1 auto;
+}
+.pcoach b {
+  font-size: 17px;
+}
+.pcoach i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--tinta);
+  transform-origin: left;
+}
+.pcoach.warn b {
+  color: var(--warn);
+}
+.pcoach.warn i {
+  background: var(--warn);
+}
+.pcoach.over b {
+  color: var(--over);
+}
+.pcoach.over i {
+  background: var(--over);
+}
+.ptext {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  container-type: size;
+}
+.prompter .text {
+  position: relative;
+  min-height: 0;
+  padding: 30vh var(--margin) 60vh;
+  padding-block: 30cqh 64cqh;
+  mask-image: linear-gradient(180deg, #0000, #000 14%, #000 70%, #0000);
+  -webkit-mask-image: linear-gradient(180deg, #0000, #000 14%, #000 70%, #0000);
+}
+.prompter .text p {
+  /* stepped back, and its small label still reads at AA */
+  opacity: 0.66;
+  transition: opacity 0.25s;
+  white-space: pre-wrap;
+}
+.prompter .text p.now,
+.prompter .text p.muted {
+  opacity: 1;
+}
+/* where the eyes stay */
+.readline {
+  position: absolute;
+  left: 9px;
+  top: calc(30% + 4px);
+  width: 4px;
+  height: 34px;
+  border-radius: 2px;
+  background: var(--tinta);
+  pointer-events: none;
+}
+.prompter .ctl {
+  border-top: 1px solid var(--raya);
+}
+.docpager {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.docpage {
+  flex: 1;
+  min-height: 0;
+}
+/* the page sits in the middle. once it is larger than the box, the box scrolls in both directions and one finger moves it */
+.docpage.pdf {
+  display: flex;
+  padding: 12px;
+  overflow: hidden;
+  touch-action: pan-x pan-y;
+  overscroll-behavior: contain;
+  outline: none;
+}
+.docpage.pdf.zoomed {
+  overflow: auto;
+  /* an enlarged page reads as a page, not as the card behind it */
+  background: var(--velo);
+  border-radius: 14px;
+}
+.docpage.pdf canvas {
+  margin: auto;
+  flex: none;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 16px rgb(20 20 40 / 0.16);
+}
+.docpage.slide {
+  overflow-y: auto;
+  padding: 20px var(--margin);
+  font-size: calc(var(--ps, 30) * 0.78px);
+  line-height: 1.26;
+  font-weight: 520;
+}
+.docpage.slide h3 {
+  font-size: 1.22em;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5em;
+}
+.docpage.slide ul {
+  margin: 0 0 0.8em;
+  padding-left: 1.1em;
+  display: grid;
+  gap: 0.35em;
+}
+.docpage .pics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.docpage .pics img {
+  max-width: 100%;
+  max-height: 36vh;
+  border-radius: 10px;
+}
+.docpage .notes-box {
+  border-top: 1px solid var(--raya);
+  padding-top: 12px;
+}
+.docpage .notes-box p {
+  white-space: pre-wrap;
+  margin: 0.3em 0 0;
+}
+.docpage-msg {
+  padding: 22px var(--margin);
+  flex: 1;
+  margin: 0;
+}
+/* pages in the middle, zoom at the end. on a narrow screen they share the row and shrink before they wrap */
+.docnav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  padding: 8px var(--margin);
+}
+.docnav-pages,
+.docnav-zoom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.docnav-zoom {
+  gap: 6px;
+}
+.docnav .key {
+  min-width: 68px;
+  font-size: 20px;
+}
+.docnav-zoom .key {
+  min-width: 52px;
+}
+.docnav-zoom .key.quiet {
+  min-width: 76px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.docnav-zoom .key.quiet:disabled {
+  opacity: 1;
+  color: var(--tinta-2);
+}
+@media (max-width: 560px) {
+  .docnav {
+    gap: 8px 14px;
+  }
+  .docnav .key {
+    min-width: 48px;
+  }
+  .docnav-zoom .key.quiet {
+    min-width: 64px;
+  }
+}
+.sheet.docsheet {
+  /* as wide as the veil lets it, so it stays in the middle */
+  width: min(1000px, 100%);
+  height: min(88vh, 840px);
+  display: flex;
+  flex-direction: column;
+}
+/* a long file name takes two lines beside the button. it never pushes the button down */
+.docsheet > .row:first-child {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 14px;
+}
+.docsheet > .row:first-child .title {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 20px;
+  line-height: 1.2;
+  padding-top: 3px;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.docsheet > .row:first-child .key {
+  flex: none;
+}
+/* script page */
+.goalrow {
+  display: flex;
+  gap: 6px 18px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+.goalrow .field {
+  flex: 0 0 180px;
+}
+.goalrow p {
+  flex: 1 1 220px;
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+.doclist {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.doclist li {
+  /* two rows, always: the name on the first, what to do with it on the second */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 4px;
+  background: var(--velo);
+  border-radius: 16px;
+  padding: 8px 6px 2px 8px;
+}
+.docname {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 48px;
+  text-align: left;
+  color: inherit;
+}
+.doclist li > .key:nth-child(2) {
+  justify-self: start;
+  margin-left: 42px;
+}
+.dockind {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--tinta);
+  color: var(--card);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.docttl {
+  display: grid;
+  min-width: 0;
+}
+.docttl b {
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.docttl small {
+  font-size: 12.5px;
+}
+.doclist .key {
+  background: none;
+  min-width: 44px;
+}
+.docmsg {
+  font-size: 13.5px;
+  margin: 8px 0 0;
+  min-height: 1.3em;
+}
+/* the room before recording */
+.precheck {
+  padding-block: 6px 40px;
+}
+.pre-head {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.pre-head p {
+  margin: 0;
+}
+.pre-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.pre-view,
+.pre-set,
+.pre-report {
+  background: var(--card);
+  border-radius: 26px;
+  box-shadow: var(--lift);
+}
+.pre-view {
+  overflow: hidden;
+  display: grid;
+}
+.pre-video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--velo-2);
+  display: grid;
+  place-items: center;
+}
+.pre-video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  background: #0c0c0c;
+}
+.pre-off {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  text-align: center;
+  padding: 20px;
+}
+.pre-off p {
+  margin: 0;
+  color: var(--tinta);
+}
+.pre-off .ico {
+  width: 34px;
+  height: 34px;
+  color: var(--tinta-2);
+}
+.pre-res {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  color: #fff;
+  text-shadow: 0 1px 2px #000;
+}
+.pre-meter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 58px;
+  gap: 6px 12px;
+  align-items: center;
+  padding: 18px 22px 4px;
+}
+.pre-bar {
+  position: relative;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--velo-2);
+  overflow: hidden;
+}
+.pre-bar i {
+  position: absolute;
+  inset: 0;
+  background: #5b5bd6;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.pre-bar b {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: var(--tinta);
+}
+.pre-db {
+  text-align: right;
+  font-size: 13px;
+  color: var(--tinta-2);
+}
+.pre-level {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  min-height: 1.4em;
+}
+.pre-level.hot {
+  color: var(--over);
+}
+.pre-level.low,
+.pre-level.none {
+  color: var(--tinta-2);
+}
+.pre-ctl {
+  padding: 10px 22px 20px;
+}
+.pre-set {
+  padding: 22px;
+  display: grid;
+  gap: 14px;
+}
+.pre-tests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.pre-tests .count {
+  flex: 1 1 100%;
+  height: 4px;
+  border-radius: 2px;
+}
+.pre-tests .count[hidden] {
+  display: none;
+}
+.pre-report {
+  margin-top: 14px;
+  padding: 10px 22px;
+}
+.pre-report summary {
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.pre-report[open] {
+  padding-bottom: 20px;
+}
+.pre-report[open] > * + * {
+  margin-top: 12px;
+}
+@media (max-width: 860px) {
+  .pre-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- the call everywhere, permissions, adding documents ---- */
+.callbar-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  padding: 0 var(--margin);
+  pointer-events: none;
+}
+.callbar-wrap > * {
+  pointer-events: auto;
+  max-width: min(640px, 100%);
+}
+.callbar-on .shell {
+  padding-bottom: 96px;
+}
+.callbar-wrap .banner {
+  box-shadow: var(--lift-2);
+}
+.callbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  background: var(--tinta);
+  color: var(--card);
+  border-radius: 24px;
+  padding: 10px 12px 10px 14px;
+  box-shadow: var(--lift-2);
+}
+.callbar video {
+  width: 96px;
+  height: 54px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #000;
+  flex: none;
+}
+.callbar-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #34c759;
+  flex: none;
+  margin: 0 4px;
+}
+.callbar-txt {
+  display: grid;
+  min-width: 0;
+  flex: 1 1 130px;
+}
+.callbar-txt .legend {
+  color: color-mix(in srgb, var(--card) 72%, transparent);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.callbar .key {
+  background: color-mix(in srgb, var(--card) 16%, transparent);
+  color: var(--card);
+  border: 0;
+}
+.callbar .key.solid {
+  background: var(--card);
+  color: var(--tinta);
+}
+.people li .who {
+  display: grid;
+  min-width: 0;
+}
+.people li .toggle {
+  flex: 0 1 300px;
+}
+.dropzone {
+  width: 100%;
+  margin-top: 10px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+  padding: 22px 18px;
+  border-radius: 20px;
+  border: 2px dashed color-mix(in srgb, var(--tinta) 26%, transparent);
+  background: var(--velo);
+  color: inherit;
+  transition: background 0.15s, border-color 0.15s;
+}
+.dropzone.over {
+  background: color-mix(in srgb, #5b5bd6 12%, var(--card));
+  border-color: #5b5bd6;
+}
+.dropzone b {
+  font-size: 17px;
+}
+.dropzone .muted {
+  font-size: 14px;
+  max-width: 34ch;
+}
+.dropzone .key {
+  pointer-events: none;
+  margin-top: 4px;
+}
+.dropico {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--tinta);
+  color: var(--card);
+  display: grid;
+  place-items: center;
+}
+.ptab.add {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--raya);
+  max-width: none;
+}
+.ptab.add .ico {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 560px) {
+  .callbar {
+    flex-wrap: wrap;
+    width: auto;
+  }
+  .callbar-on .shell {
+    padding-bottom: 150px;
+  }
+}
+/* ---- the call: tiles ---- */
+/* every tile knows its own size, so its buttons, chips and meter can step down when it is small */
+.tile {
+  position: relative;
+  container: tile / size;
+}
+/* the buttons sit top left. on a picture, what is happening sits along the bottom edge, so the two never meet */
+.tile-acts {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.tile:hover .tile-acts,
+.tile:focus-within .tile-acts,
+.tile.big .tile-acts {
+  opacity: 1;
+}
+@media (hover: none) {
+  .tile-acts {
+    opacity: 1;
+  }
+}
+.chip.act {
+  height: 44px;
+  min-width: 44px;
+  padding: 0 14px 0 12px;
+  gap: 7px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--tinta);
+  cursor: pointer;
+  justify-content: center;
+}
+.chip.act .ico {
+  width: 18px;
+  height: 18px;
+}
+.tile-chips:empty {
+  display: none;
+}
+.tile.pic .tile-chips {
+  top: auto;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  max-width: none;
+  justify-content: flex-start;
+  flex-wrap: wrap-reverse;
+}
+/* camera off: the tile is the person's line. buttons and chips share a row under it, in the flow, where nothing can lie on top of anything */
+.tile:not(.pic):not(.invite) {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.tile:not(.pic) > .voice {
+  grid-area: 1 / 1 / 2 / -1;
+}
+.tile:not(.pic) > .tile-acts {
+  position: static;
+  grid-area: 2 / 1;
+  padding: 0 0 12px 14px;
+}
+.tile:not(.pic) > .tile-chips {
+  position: static;
+  grid-area: 2 / 2;
+  max-width: none;
+  align-self: center;
+  padding: 0 14px 12px;
+}
+.tile video.shared {
+  object-fit: contain;
+  transform: none;
+  background: #0c0c0c;
+}
+/* the invitation scrolls inside its tile when the tile is short */
+.tile.invite {
+  overflow: hidden auto;
+}
+/* a narrow tile: round buttons with the icon alone, no dB figure */
+@container tile (max-width: 380px) {
+  .chip.act {
+    width: 44px;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .chip.act .lbl {
+    display: none;
+  }
+  .voice .vdb {
+    display: none;
+  }
+  .tile-chips .chip {
+    font-size: 12px;
+    padding: 0 8px;
+  }
+}
+@container tile (max-width: 250px) {
+  .tile.pic .voice .vmeter {
+    display: none;
+  }
+  .tile.pic > .voice {
+    padding: 0 14px;
+  }
+}
+/* a short tile: a slim name bar, one row of chips */
+@container tile (max-height: 200px) {
+  .tile.pic > .voice {
+    height: 46px;
+  }
+  .tile.pic .voice-name::before {
+    width: 22px;
+    height: 22px;
+  }
+  .tile.pic .voice-name {
+    gap: 8px;
+  }
+  .tile.pic .voice-typed {
+    font-size: 14px;
+  }
+  .voice .vdb {
+    display: none;
+  }
+  /* one row. a chip that does not fit whole is left out, never cut in half */
+  .tile.pic .tile-chips {
+    max-height: 26px;
+    overflow: hidden;
+    bottom: 8px;
+  }
+  .tile-acts {
+    top: 8px;
+    left: 8px;
+  }
+}
+/* the invitation in a short tile drops its sentence. in a small one it is the link and its buttons: the code to scan needs a bigger screen anyway */
+@container tile (max-height: 360px) {
+  .tile.invite .invite-panel > .muted {
+    display: none;
+  }
+  .tile.invite .invite-panel {
+    gap: 10px;
+  }
+  .tile.invite .invite-panel .title {
+    font-size: 20px;
+  }
+}
+@container tile (max-height: 250px) {
+  .tile.invite .qr {
+    display: none;
+  }
+  .tile.invite .invite-way {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* one person on the stage, the rest in a column of thumbnails that keep a real size */
+.call.pinned {
+  grid-template-columns: minmax(0, 1fr) clamp(170px, 22%, 260px);
+  grid-template-rows: repeat(5, auto) minmax(0, 1fr);
+}
+.call.pinned > .tile.big {
+  grid-column: 1;
+  grid-row: 1 / -1;
+}
+.call.pinned > .tile:not(.big) {
+  grid-column: 2;
+  grid-row: auto;
+  height: 150px;
+}
+.call.pinned.n5 > .tile:not(.big),
+.call.pinned.n6 > .tile:not(.big) {
+  height: 104px;
+}
+.call.pinned > .tile.invite:not(.big) {
+  grid-row: 1 / -1;
+  height: auto;
+}
+.call.pinned > .tile:not(.big) .tile-acts .chip:nth-child(2) {
+  display: none;
+}
+@container call (max-aspect-ratio: 1/1) {
+  .call.pinned {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) clamp(104px, 24%, 170px);
+  }
+  .call.pinned.n3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .call.pinned.n4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .call.pinned.n5 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .call.pinned.n6 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .call.pinned > .tile.big {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+  .call.pinned > .tile:not(.big),
+  .call.pinned > .tile.invite:not(.big) {
+    grid-row: 2;
+    grid-column: auto;
+    height: auto;
+  }
+}
+/* the chat, when the call already shares the width with the script, goes under the call and not beside it */
+@media (min-width: 981px) {
+  .stagearea.with-side > .callwrap.with-chat {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+}
+
+/* ---- the call: the bar ---- */
+/* the clock keeps its width and the record button stays beside it. what does not fit on the line moves to a line of its own, whole */
+.dock.incall {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.dock.incall > .dock-time {
+  flex: none;
+  max-width: clamp(200px, 21vw, 264px);
+}
+.dock.incall.nomic > .dock-time {
+  flex: 1 1 240px;
+  max-width: none;
+}
+.dock.incall > .dock-rec {
+  flex: none;
+}
+.dock.incall > .callctl,
+.dock.incall > .tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 4px;
+}
+.dock.incall > .callctl {
+  flex: none;
+}
+.dock.incall > .tools {
+  flex: 0 1 auto;
+  margin-left: auto;
+  justify-content: flex-end;
+}
+/* the four marks: four equal keys, whatever their words */
+.dock.incall > .marks:not([hidden]) {
+  flex: 1 1 300px;
+  min-width: 0;
+  max-width: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.dock.incall .marks .ico {
+  display: none;
+}
+.dock.incall .marks .key {
+  padding: 0 6px;
+  font-size: 14px;
+  line-height: 1.12;
+  white-space: normal;
+}
+/* a call has many controls. each one is an icon with its name under it, in a cell of one size, the way call apps do it. a long name takes two lines */
+.dock.incall .tools > .key,
+.dock.incall .callctl > .key {
+  flex: none;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4px;
+  width: 66px;
+  min-width: 0;
+  min-height: 68px;
+  padding: 9px 2px 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.08;
+  border-radius: 16px;
+  white-space: normal;
+  text-align: center;
+  position: relative;
+}
+.dock.incall .tools > .key .ico,
+.dock.incall .callctl > .key .ico {
+  width: 22px;
+  height: 22px;
+}
+.dock.incall .tools > .key .n {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+}
+/* on the smaller iPad held wide the cells are a little narrower, so clock, button and every control share one line in any language */
+@media (min-width: 981px) and (max-width: 1260px) {
+  .dock.incall .tools > .key,
+  .dock.incall .callctl > .key {
+    width: 62px;
+  }
+}
+/* the guest's bar: what is being sent gets its own full line, never a squeezed column */
+.dock.incall.guest > .sendline {
+  order: -1;
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  min-width: 0;
+}
+.dock.incall.guest > .sendline .count {
+  flex: 1 1 100%;
+  height: 4px;
+  border-radius: 2px;
+}
+@media (max-width: 980px) {
+  /* a tall screen: the clock and the button, then the marks, then every control on one line */
+  .dock.incall > .dock-time {
+    flex: 1 1 calc(100% - 100px);
+    min-width: 0;
+    max-width: none;
+  }
+  .dock.incall > .marks:not([hidden]) {
+    order: 1;
+    flex: 1 1 100%;
+  }
+  .dock.incall > .callctl,
+  .dock.incall > .tools {
+    order: 2;
+  }
+}
+/* a phone has its own bar for the call. it is at the end of this file */
+/* a tile too short for a name bar is the picture alone, with its button and its chips */
+@container tile (max-height: 132px) {
+  .tile.pic > .voice {
+    display: none;
+  }
+}
+.prompter .text .k {
+  color: var(--tinta);
+}
+.savelist li {
+  align-items: flex-start;
+  padding: 12px 0;
+}
+.savelist .key {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  height: auto;
+  min-height: 52px;
+  padding: 8px 16px;
+  text-align: left;
+}
+.savelist .key small {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+/* ---- layout pass: nothing overlaps, nothing is squeezed, nothing is cut without a sign ---- */
+
+/* on a phone the saved state is its size alone. the words are still read out */
+@media (max-width: 560px) {
+  .saved.sized .saved-what {
+    display: none;
+  }
+  .saved.sized .saved-n::before {
+    content: none;
+  }
+}
+
+/* a field that grows with its text never shows a scrollbar of its own */
+textarea.auto {
+  display: block;
+  overflow: hidden;
+  resize: none;
+}
+/* the episode title wraps instead of running out of its box, and a long one is set smaller */
+.field textarea.ep-name {
+  line-height: 1.1;
+  background: none;
+}
+.field textarea.ep-name.long {
+  font-size: clamp(24px, 3vw, 34px) !important;
+  letter-spacing: -0.03em;
+  line-height: 1.14;
+}
+.field textarea.ep-name.longer {
+  font-size: clamp(20px, 2.4vw, 27px) !important;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+}
+
+/* a card on a phone: the text takes the full width, its three keys go under it */
+@media (max-width: 560px) {
+  .card {
+    grid-template-columns: 28px minmax(0, 1fr);
+  }
+  .card .acts {
+    grid-column: 2;
+    grid-row: auto;
+    justify-content: flex-end;
+  }
+}
+
+/* a sheet's last row: the main button keeps to the right, also when the row breaks in two */
+.sheet > .row:last-child > .key.solid.big {
+  margin-left: auto;
+}
+/* moving a track: four steps, four equal keys */
+.shifts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.shifts .key {
+  padding: 0 4px;
+}
+/* the way into a call: a toggle that gets the focus is scrolled clear of the bar at the bottom, and the list fades into that bar, so it reads as more to scroll and not as a cut */
+.green .form {
+  scroll-padding-bottom: 104px;
+}
+.green .form > .row:last-child::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 1px);
+  height: 26px;
+  background: linear-gradient(transparent, var(--card));
+  pointer-events: none;
+}
+
+/* the goal under the clock is one line. the bar gives way first, and where the clock is narrow the goal itself is left out: the count beside it says enough */
+.dock-goal {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+.dock-goal i {
+  flex: 0 1 84px;
+  min-width: 32px;
+}
+.dock.incall .dock-goal .legend {
+  display: none;
+}
+@media (max-width: 560px) {
+  .dock-goal .legend {
+    display: none;
+  }
+}
+
+/* the voices: a lane knows its width. in a narrow one the name takes the first line and the meter the second */
+.lanes > .voice {
+  container: lane / inline-size;
+}
+@container lane (max-width: 520px) {
+  .voice-head {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .voice-name {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+  .vmeter {
+    flex: 0 1 140px;
+  }
+  .voice-legend {
+    flex: 1 1 0;
+    max-width: none;
+  }
+}
+/* narrower still: the figure beside the meter steps out, so the name of the device can be read */
+@container lane (max-width: 400px) {
+  .vmeter {
+    flex: 0 1 96px;
+  }
+  .vdb {
+    display: none;
+  }
+}
+
+/* the teleprompter's bar: movement on one side, view on the other. it breaks between the two groups, never inside one */
+.prompter {
+  container: prompter / inline-size;
+}
+.prompter .ctl {
+  gap: 6px 14px;
+}
+.ctl-move {
+  display: flex;
+  align-items: center;
+  gap: 6px 12px;
+  flex: 1 1 340px;
+  min-width: 0;
+}
+.ctl-view {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.ctl-view .key.quiet {
+  margin-left: auto;
+}
+/* text only: the one key that brings everything back sits at the far end */
+.prompter.focused .ctl-view {
+  flex: none;
+}
+/* a phone: tabs and time on one line, the bar on one line that scrolls sideways, so the words keep the room */
+@container prompter (max-width: 480px) {
+  .phead {
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 10px 14px 2px;
+  }
+  .pcoach {
+    flex: none;
+    padding: 8px 12px 11px;
+  }
+  .pcoach span {
+    display: none;
+  }
+  .prompter .ctl {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 10px;
+    padding: 6px 34px 6px 14px;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 34px), #0000);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 34px), #0000);
+  }
+  .prompter .ctl::-webkit-scrollbar {
+    display: none;
+  }
+  .ctl-move,
+  .ctl-view {
+    flex: none;
+  }
+  .prompter .ctl label {
+    flex: none;
+    min-width: 0;
+  }
+  .prompter .ctl input[type='range'] {
+    width: 116px;
+  }
+  .ctl-view .key.quiet {
+    margin-left: 0;
+  }
+  .docnav {
+    padding: 4px 14px;
+    gap: 10px;
+  }
+}
+
+/* a tall screen with the script open: the voices are a strip, drawn tighter */
+@media (max-width: 980px) {
+  .stagearea.with-side > .lanes > * {
+    padding: 10px 20px 8px;
+  }
+}
+@media (max-width: 560px) {
+  /* on a phone the strip is a name and a meter. the line itself comes back when the script is closed */
+  .stagearea.with-side > .lanes > * {
+    padding: 0 14px;
+    border-radius: 22px;
+    align-content: center;
+  }
+  .stagearea.with-side > .lanes .voice-trace,
+  .stagearea.with-side > .lanes .vdb {
+    display: none;
+  }
+  .stagearea.with-side > .lanes .voice-head {
+    flex-wrap: nowrap;
+    gap: 10px;
+    min-height: 44px;
+  }
+  .stagearea.with-side > .lanes .voice-name {
+    flex: 0 1 auto;
+    gap: 9px;
+  }
+  .stagearea.with-side > .lanes .voice-name::before {
+    width: 28px;
+    height: 28px;
+  }
+  .stagearea.with-side > .lanes .voice-typed {
+    font-size: 15px;
+  }
+  .stagearea.with-side > .lanes .voice .ink {
+    height: 26px;
+  }
+  .stagearea.with-side > .lanes .vmeter {
+    flex: 1 1 40px;
+    min-width: 28px;
+    max-width: 96px;
+  }
+  /* beside a signature there is no room for the second name. it is still read out */
+  .stagearea.with-side > .lanes .ink ~ .voice-typed.and {
+    display: none;
+  }
+  /* the device name steps out. the word that says the level is too high stays */
+  .stagearea.with-side > .lanes .voice-legend {
+    font-size: 0;
+    flex: none;
+    min-width: 0;
+    max-width: none;
+    margin-left: 0;
+  }
+  .stagearea.with-side > .lanes .voice-clip {
+    font-size: 12px;
+    margin-right: 0;
+  }
+  .stagearea.with-side > .cam {
+    border-radius: 22px;
+  }
+  .stagearea.with-side > .cam .legend {
+    display: none;
+  }
+}
+
+/* the marks on a phone: four words in a row, without their icons */
+@media (max-width: 480px) {
+  .marks .ico {
+    display: none;
+  }
+  .marks .key {
+    padding: 0 4px;
+    font-size: 13px;
+    line-height: 1.12;
+    white-space: normal;
+  }
+}
+/* the studio's own tools on a phone: one row of icons with their names under them, like the call's */
+@media (max-width: 560px) {
+  .dock:not(.incall):not(.edit) > .tools {
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  /* while recording only the script key is left. it sits at the end of the row of marks and saves a line */
+  .studio.live .dock:not(.incall):not(.edit) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'time rec' 'marks tools';
+    column-gap: 8px;
+  }
+  .studio.live .dock:not(.incall):not(.edit) > .marks {
+    align-self: stretch;
+  }
+  .studio.live .dock:not(.incall):not(.edit) > .tools > .key {
+    flex: 0 0 62px;
+  }
+  .dock:not(.incall):not(.edit) > .tools > .key {
+    flex: 1 1 0;
+    max-width: 92px;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 4px;
+    min-width: 0;
+    min-height: 66px;
+    padding: 9px 2px 6px;
+    font-size: 11px;
+    line-height: 1.08;
+    border-radius: 16px;
+    white-space: normal;
+    text-align: center;
+  }
+  .dock:not(.incall):not(.edit) > .tools > .key .ico {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* the small line of a track in the editor and in sheets keeps its own width */
+.voice.sm .voice-name {
+  flex: none;
+  max-width: none;
+}
+/* the page that scrolls is the frame for everything inside it, so nothing hidden for screen readers can stretch the document under it */
+.guion,
+.pub {
+  position: relative;
+}
+
+/* a state line that needs two lines breaks into two even ones */
+.dock-state {
+  text-wrap: balance;
+}
+/* the sound check's three figures on a phone: each stays on one line in its cell */
+.readout .data {
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .readout div {
+    padding: 10px 12px;
+  }
+  .readout .data {
+    font-size: 22px;
+  }
+}
+
+/* ---- scrollbars: a thin rounded thumb, no track and no arrows ---- */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--tinta) 26%, transparent) transparent;
+  }
+}
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+  background: transparent;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--tinta) 20%, transparent);
+  border-radius: 12px;
+  border: 4px solid transparent;
+  background-clip: content-box;
+  min-height: 44px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--tinta) 42%, transparent);
+}
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+/* the thumb never enters a rounded corner. it runs along the straight edge only, in every box that scrolls */
+::-webkit-scrollbar-track:vertical {
+  margin: 22px 0;
+}
+::-webkit-scrollbar-track:horizontal {
+  margin: 0 22px;
+}
+/* a card that scrolls keeps the room for its bar on both sides, inside its own margin. the text never moves when the bar comes or goes.
+   only where the bar takes room: with a mouse. on a touch screen it floats over the page and takes none */
+@media (pointer: fine) and (orientation: landscape) and (min-width: 861px) {
+  .guion > .scroll,
+  .pub > .scroll {
+    scrollbar-gutter: stable both-edges;
+  }
+  .guion > .scroll > .pad-x,
+  .pub > .scroll > .pad-x {
+    padding-inline: calc(var(--margin) - 12px);
+  }
+}
+
+/* ---- the side menu, folded or unfolded ---- */
+.shell.railed {
+  grid-template-columns: 84px minmax(0, 1fr);
+  transition: grid-template-columns 0.22s var(--ease);
+}
+.shell.railed.rail-open {
+  grid-template-columns: 216px minmax(0, 1fr);
+}
+.rail {
+  align-items: stretch;
+  padding: 12px 10px;
+  gap: 4px;
+  overflow: hidden;
+}
+.rail-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.rail-toggle {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: var(--tinta-2);
+}
+.rail-toggle:active {
+  background: var(--velo);
+}
+.rail .wordmark {
+  display: none;
+  font-size: 17px;
+  margin: 0;
+  min-width: 0;
+  justify-content: flex-start;
+}
+.rail.open .wordmark {
+  display: flex;
+}
+.rail-item,
+.rail .stage {
+  flex-direction: row;
+  justify-content: center;
+  gap: 12px;
+  width: auto;
+  height: 48px;
+  min-height: 48px;
+  padding: 0;
+  border-radius: 16px;
+  font-size: 15px;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.rail-item .ico {
+  flex: none;
+}
+/* folded, the names stay for a screen reader and leave the screen */
+.rail:not(.open) .lbl {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.rail.open .rail-item {
+  justify-content: flex-start;
+  padding: 0 14px;
+}
+.rail-item[aria-current='page'] {
+  background: var(--tinta);
+  color: var(--card);
+}
+.rail-item:not([aria-current='page']):hover {
+  background: var(--velo);
+  color: var(--tinta);
+}
+.rail-item:disabled {
+  opacity: 0.32;
+}
+.rail-gap {
+  flex: 1;
+}
+.narrow-only {
+  display: none;
+}
+@media (max-width: 820px), (orientation: portrait) {
+  .shell.railed,
+  .shell.railed.rail-open {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rail,
+  .rail.open {
+    flex-direction: row;
+    align-items: center;
+    padding: 6px 10px;
+  }
+  .rail-head,
+  .rail-gap,
+  .rail-item.util {
+    display: none;
+  }
+  .rail .rail-item,
+  .rail.open .rail-item {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    height: 52px;
+    padding: 0;
+    font-size: 11px;
+  }
+  .rail .lbl,
+  .rail:not(.open) .lbl {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+  /* the library has nowhere else to go, so its bar would hold one lonely item */
+  .shell.home .rail {
+    display: none;
+  }
+  .shell.home {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .narrow-only {
+    display: flex;
+  }
+}
+
+/* ---- library ---- */
+.lib-head {
+  align-items: flex-end;
+  padding: 2px 0 16px;
+}
+.lib-ttl {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.lib-sum {
+  margin: 0;
+}
+.lib-empty-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+}
+.lib-empty-head .title {
+  margin: 0;
+}
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+.steps li {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  background: var(--velo);
+  border-radius: 20px;
+  padding: 18px;
+}
+.steps b {
+  font-size: 17px;
+}
+.steps b .data {
+  color: var(--tinta-2);
+  font-weight: 600;
+  margin-right: 2px;
+}
+.steps .muted {
+  font-size: 14px;
+  line-height: 1.35;
+}
+.step-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--vc) 16%, var(--card));
+  color: var(--vc);
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+}
+.eps li,
+.eps li:last-child {
+  grid-template-rows: auto auto 72px;
+  gap: 10px 12px;
+  padding: 18px 18px 14px 20px;
+}
+.ep-facts {
+  grid-column: 1 / -1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.eps .ep-facts li,
+.eps .ep-facts li:last-child {
+  display: block;
+  background: var(--velo);
+  box-shadow: none;
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--tinta-2);
+}
+.ep-wave {
+  grid-row: auto;
+  height: 72px;
+}
+
+/* ---- tutorial ---- */
+.sheet.tour {
+  width: min(480px, 100%);
+  gap: 18px;
+  text-align: left;
+}
+.tour-art {
+  height: 150px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--vc) 14%, var(--card));
+  color: var(--vc);
+  display: grid;
+  place-items: center;
+}
+.tour-art .ico {
+  width: 60px;
+  height: 60px;
+  stroke-width: 1.4;
+}
+.tour-text {
+  display: grid;
+  gap: 6px;
+  min-height: 132px;
+  align-content: start;
+}
+.tour-text .title {
+  font-size: 24px;
+  margin: 0;
+}
+.tour-text p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.tour-dots {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+.tour-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--velo-2);
+  transition: background 0.2s, width 0.2s;
+}
+.tour-dots i.on {
+  width: 20px;
+  border-radius: 4px;
+  background: var(--tinta);
+}
+.tour-nav {
+  justify-content: space-between;
+}
+
+/* ---- settings in two columns, so nothing has to scroll ---- */
+.sheet.settings {
+  width: min(880px, 100%);
+  gap: 14px;
+}
+.set-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 36px;
+  align-items: start;
+}
+.set-col {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.set-col .set-h:first-child {
+  margin-top: 0;
+}
+.sheet.settings .toggle small {
+  font-size: 13px;
+  line-height: 1.3;
+}
+.sheet.settings .field select {
+  min-height: 46px;
+}
+@media (max-width: 700px) {
+  .set-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- the check page fits one screen ---- */
+.precheck {
+  display: flex;
+  flex-direction: column;
+}
+.pre-head {
+  margin-bottom: 12px;
+  gap: 2px;
+}
+.pre-head .title {
+  font-size: clamp(24px, 2.6vw, 32px);
+}
+.pre-video {
+  aspect-ratio: auto;
+  height: clamp(200px, 42vh, 460px);
+}
+.pre-set {
+  padding: 18px 20px;
+  gap: 10px;
+}
+.pre-set .toggle small {
+  font-size: 13px;
+  line-height: 1.3;
+}
+.pre-meter {
+  padding: 12px 20px 2px;
+}
+.pre-ctl {
+  padding: 8px 20px 14px;
+}
+.pre-report {
+  margin-top: 12px;
+  padding: 4px 20px;
+}
+.top .narrow-only {
+  display: none;
+}
+.shell.home.rail-open .top .wordmark {
+  visibility: hidden;
+}
+@media (max-width: 820px), (orientation: portrait) {
+  .top .narrow-only {
+    display: flex;
+  }
+  .shell.home.rail-open .top .wordmark {
+    visibility: visible;
+  }
+}
+/* the episode card: title and delete on the first line, facts, then the sound */
+.eps li > a {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+.eps li > .key {
+  grid-column: 2;
+  grid-row: 1;
+}
+.eps li > .ep-facts,
+.eps li > .ep-wave {
+  grid-column: 1 / -1;
+}
+.tour-art {
+  background: var(--velo);
+  color: var(--tinta);
+  height: auto;
+  padding: 10px;
+}
+.tour-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+@media (orientation: portrait) and (min-width: 600px) {
+  .pre-set {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+  }
+  .pre-set > .toggle,
+  .pre-set > .pre-tests {
+    grid-column: 1 / -1;
+  }
+  .pre-video {
+    height: clamp(200px, 33vh, 400px);
+  }
+}
+
+/* ---- the call on a phone ---- */
+/* a phone is small in one direction or the other. upright, the bar is three short rows and the keys never take a second one. on its side, the bar is one slim row and the cameras get the rest */
+
+/* the tools sit on one line that never breaks. when they do not all fit, the line scrolls sideways and fades out at the edge it continues past */
+@property --fade-a {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-b {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes edge-fade {
+  0% {
+    --fade-a: 0px;
+    --fade-b: 20px;
+  }
+  12%,
+  88% {
+    --fade-a: 20px;
+    --fade-b: 20px;
+  }
+  100% {
+    --fade-a: 20px;
+    --fade-b: 0px;
+  }
+}
+@media (max-width: 560px), (orientation: landscape) and (max-height: 500px) {
+  .dock.incall > .callctl,
+  .dock.incall > .tools {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 2px;
+    min-width: 0;
+  }
+  .dock.incall > .tools {
+    justify-content: flex-start;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .dock.incall > .tools::-webkit-scrollbar {
+    display: none;
+  }
+  /* the outline of a key at the edge is drawn inside it, where the line cannot cut it */
+  .dock.incall .tools > .key:focus-visible {
+    outline-offset: -2px;
+  }
+  /* the fade follows the scroll. a line that fits has nothing to scroll, so it has no fade */
+  @supports (animation-timeline: scroll()) {
+    .dock.incall > .tools {
+      -webkit-mask-image: linear-gradient(90deg, #0000, #000 var(--fade-a), #000 calc(100% - var(--fade-b)), #0000);
+      mask-image: linear-gradient(90deg, #0000, #000 var(--fade-a), #000 calc(100% - var(--fade-b)), #0000);
+      animation: edge-fade linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+  /* where the scroll cannot drive it, a soft shade at the edge says the same. the two covers move with the keys and hide it at each end */
+  @supports not (animation-timeline: scroll()) {
+    .dock.incall > .tools {
+      background:
+        linear-gradient(90deg, var(--card) 40%, transparent) left / 36px 100% no-repeat local,
+        linear-gradient(270deg, var(--card) 40%, transparent) right / 36px 100% no-repeat local,
+        linear-gradient(90deg, var(--velo-2), transparent) left / 16px 100% no-repeat scroll,
+        linear-gradient(270deg, var(--velo-2), transparent) right / 16px 100% no-repeat scroll;
+    }
+  }
+}
+
+/* upright: the note, then clock, state and a small record button on one line, then the marks, then every key on one line */
+@media (max-width: 560px) {
+  .dock.incall {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'send send send' 'time time rec' 'marks marks marks' 'ctl tools tools';
+    align-items: center;
+    gap: 0 4px;
+    padding: 10px 12px;
+  }
+  .dock.incall > .dock-time {
+    grid-area: time;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 10px;
+    max-width: none;
+  }
+  .dock.incall .time {
+    grid-row: 1 / span 2;
+    font-size: 26px;
+    line-height: 1;
+  }
+  /* the state is two short lines beside the clock at most. the rest is cut with a sign */
+  .dock.incall .dock-state {
+    grid-column: 2;
+    min-height: 0;
+    font-size: 12.5px;
+    line-height: 1.25;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .dock.incall .dock-goal {
+    grid-column: 2;
+    font-size: 12.5px;
+  }
+  .dock.incall .dock-time:has(.dock-goal) .dock-state {
+    -webkit-line-clamp: 1;
+  }
+  .dock.incall > .dock-rec {
+    grid-area: rec;
+  }
+  .dock.incall .recbtn {
+    width: 48px;
+    height: 48px;
+  }
+  .dock.incall .rec-dot {
+    width: 18px;
+    height: 18px;
+  }
+  .dock.incall .recbtn.on .rec-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 5px;
+  }
+  /* a guest who cannot record sees a light, not a button */
+  .dock.incall .recbtn.ro {
+    width: 36px;
+    height: 36px;
+  }
+  .dock.incall .recbtn.ro .rec-dot {
+    width: 14px;
+    height: 14px;
+  }
+  .dock.incall .recbtn.ro.on .rec-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+  }
+  .dock.incall .dock-rec .key.big {
+    min-height: 48px;
+    padding: 0 16px;
+    font-size: 14.5px;
+  }
+  /* the note about what is recorded or sent. the page sets its place inline, so this has to insist */
+  .dock.incall.guest > .sendline {
+    grid-area: send !important;
+    margin-bottom: 6px;
+    gap: 2px 10px;
+  }
+  .dock.incall > .marks:not([hidden]) {
+    grid-area: marks;
+    margin-top: 8px;
+  }
+  .dock.incall .marks .key {
+    min-height: 44px;
+    padding: 0 2px;
+    font-size: 13px;
+  }
+  .dock.incall > .callctl {
+    grid-area: ctl;
+    margin-top: 8px;
+  }
+  .dock.incall > .tools {
+    grid-area: tools;
+    margin: 8px 0 0;
+  }
+  /* before the microphone is on there is no mute key, and the tools take the whole line. the clock has nothing to count yet, so the sentence that says what to do gets its place */
+  .dock.incall.nomic > .tools {
+    grid-column: 1 / -1;
+  }
+  .dock.incall.nomic .time {
+    display: none;
+  }
+  .dock.incall.nomic .dock-state {
+    grid-column: 1 / -1;
+    -webkit-line-clamp: 3;
+  }
+  /* every key is an icon over its name, 44 wide at least. mute and camera keep their place, the tools share the rest of the line equally */
+  .dock.incall > .callctl,
+  .dock.incall > .tools {
+    align-self: stretch;
+  }
+  .dock.incall > .tools {
+    container: tools / inline-size;
+  }
+  .dock.incall .tools > .key,
+  .dock.incall .callctl > .key {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 44px;
+    max-width: 84px;
+    min-height: 56px;
+    padding: 7px 0 5px;
+    gap: 3px;
+    font-size: 10.5px;
+    line-height: 1.1;
+    border-radius: 14px;
+  }
+  .dock.incall .callctl > .key {
+    flex: none;
+    width: 48px;
+  }
+  .dock.incall .tools > .key .ico,
+  .dock.incall .callctl > .key .ico {
+    width: 20px;
+    height: 20px;
+    flex: none;
+  }
+  .dock.incall .tools > .key .n {
+    top: 3px;
+    right: 4px;
+  }
+  /* more tools than the line holds at 44 each: they are set to a width that leaves the next one cut in half at the edge, so it is plain there is more to pull in. one rule for each number of keys the line can hold */
+  @container tools (min-width: 136px) and (max-width: 181.9px) {
+    .dock.incall > .tools:has(> .key:nth-child(4)) > .key {
+      flex: 0 0 calc((100cqw - 4px) / 2.5);
+      max-width: none;
+    }
+  }
+  @container tools (min-width: 182px) and (max-width: 227.9px) {
+    .dock.incall > .tools:has(> .key:nth-child(5)) > .key {
+      flex: 0 0 calc((100cqw - 6px) / 3.5);
+      max-width: none;
+    }
+  }
+  @container tools (min-width: 228px) and (max-width: 273.9px) {
+    .dock.incall > .tools:has(> .key:nth-child(6)) > .key {
+      flex: 0 0 calc((100cqw - 8px) / 4.5);
+      max-width: none;
+    }
+  }
+  @container tools (min-width: 274px) and (max-width: 319.9px) {
+    .dock.incall > .tools:has(> .key:nth-child(7)) > .key {
+      flex: 0 0 calc((100cqw - 10px) / 5.5);
+      max-width: none;
+    }
+  }
+  @container tools (min-width: 320px) and (max-width: 365.9px) {
+    .dock.incall > .tools:has(> .key:nth-child(8)) > .key {
+      flex: 0 0 calc((100cqw - 12px) / 6.5);
+      max-width: none;
+    }
+  }
+  /* script, cameras and chat all open: the chat keeps room for its field, the script gives some of its own */
+  .stagearea.with-side:has(> .callwrap.with-chat) {
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+  .stagearea.with-side > .callwrap.with-chat {
+    grid-template-rows: minmax(88px, 0.8fr) minmax(132px, 1fr);
+  }
+  .stagearea.with-side > .callwrap.with-chat .chat {
+    padding: 2px 14px 10px;
+    gap: 6px;
+  }
+}
+
+/* on its side: no title row, the menu a slim column, the bar one slim row. everything else is the cameras */
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 561px) {
+  .shell:has(.dock.incall) {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .shell:has(.dock.incall) > .top {
+    display: none;
+  }
+  .shell.railed:has(.dock.incall),
+  .shell.railed.rail-open:has(.dock.incall) {
+    grid-template-columns: 60px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .shell:has(.dock.incall) > .rail,
+  .shell:has(.dock.incall) > .rail.open {
+    grid-row: 1;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 2px;
+    margin: 8px 0 8px max(8px, env(safe-area-inset-left));
+    padding: 4px;
+    border-radius: 26px;
+  }
+  .shell:has(.dock.incall) > .rail .rail-head,
+  .shell:has(.dock.incall) > .rail .rail-gap,
+  .shell:has(.dock.incall) > .rail .rail-item.util {
+    display: none;
+  }
+  .shell:has(.dock.incall) > .rail .rail-item,
+  .shell:has(.dock.incall) > .rail.open .rail-item {
+    flex: none;
+    justify-content: center;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+  .shell:has(.dock.incall) > .rail .lbl {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .studio:has(> .dock.incall) {
+    padding: 0 max(8px, env(safe-area-inset-right)) 8px max(8px, env(safe-area-inset-left));
+    gap: 8px;
+  }
+  .shell.railed .studio:has(> .dock.incall) {
+    padding-left: 8px;
+  }
+  .studio:has(> .dock.incall) .notes {
+    gap: 6px;
+  }
+  .studio:has(> .dock.incall) .stagearea,
+  .studio:has(> .dock.incall) .callwrap,
+  .studio:has(> .dock.incall) .call {
+    gap: 8px;
+  }
+  /* the script and the chat stand beside the cameras. under them there is no height to share */
+  .studio .stagearea.with-side:has(> .callwrap) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .studio .stagearea.with-side:has(> .callwrap.with-chat) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  }
+  .studio:has(> .dock.incall) .callwrap.with-chat {
+    grid-template-columns: minmax(0, 1fr) clamp(210px, 32%, 300px);
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .studio:has(> .dock.incall) .sidepanel .chat {
+    padding: 2px 12px 10px;
+    gap: 6px;
+  }
+  /* a wide, low room: three or four people stand side by side, each picture as tall as the room */
+  @container call (min-aspect-ratio: 2/1) {
+    .studio .call.n3:not(.pinned) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .studio .call.n4:not(.pinned) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .studio .call.n3:not(.pinned) > :first-child {
+      grid-row: auto;
+    }
+  }
+  /* a room left narrow by the script and the chat: three people stand one above the other, not in slivers */
+  @container call (max-width: 240px) {
+    .studio .call.n3:not(.pinned) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .studio .call.n3:not(.pinned) > :first-child {
+      grid-row: auto;
+      grid-column: auto;
+    }
+  }
+  /* one person enlarged: the others share the height of the column instead of asking for a fixed one */
+  .studio .call.pinned {
+    grid-template-columns: minmax(0, 1fr) clamp(130px, 22%, 200px);
+    grid-template-rows: minmax(0, 1fr);
+    grid-auto-rows: minmax(0, 1fr);
+  }
+  .studio .call.pinned.n3 {
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+  .studio .call.pinned.n4 {
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+  .studio .call.pinned.n5 {
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+  }
+  .studio .call.pinned.n6 {
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+  }
+  .studio .call.pinned > .tile:not(.big),
+  .studio .call.pinned.n5 > .tile:not(.big),
+  .studio .call.pinned.n6 > .tile:not(.big) {
+    height: auto;
+    max-height: 150px;
+  }
+  /* the name under a picture is a slim line */
+  .studio:has(> .dock.incall) .tile.pic > .voice {
+    height: 44px;
+    padding: 0 14px;
+  }
+  .studio:has(> .dock.incall) .tile.pic .voice-name {
+    gap: 8px;
+  }
+  .studio:has(> .dock.incall) .tile.pic .voice-name::before {
+    width: 22px;
+    height: 22px;
+  }
+  .studio:has(> .dock.incall) .tile.pic .voice-typed {
+    font-size: 14px;
+  }
+  .studio:has(> .dock.incall) .tile.pic .voice .ink {
+    height: 26px;
+  }
+  .studio:has(> .dock.incall) .tile .vdb {
+    display: none;
+  }
+
+  /* the bar: record, clock, mute and camera, then the marks or the note, then the tools as icons. the names stay for a screen reader */
+  .dock.incall {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px 4px 4px;
+    border-radius: 26px;
+  }
+  .dock.incall > .dock-rec {
+    order: -1;
+    flex: none;
+  }
+  .dock.incall .recbtn {
+    width: 44px;
+    height: 44px;
+  }
+  .dock.incall .rec-dot {
+    width: 16px;
+    height: 16px;
+  }
+  .dock.incall .recbtn.on .rec-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+  }
+  .dock.incall .recbtn.ro {
+    width: 32px;
+    height: 32px;
+    margin: 0 4px 0 8px;
+  }
+  .dock.incall .recbtn.ro .rec-dot {
+    width: 12px;
+    height: 12px;
+  }
+  .dock.incall .recbtn.ro.on .rec-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+  }
+  .dock.incall .dock-rec .key.big {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+  .dock.incall > .dock-time,
+  .dock.incall.nomic > .dock-time {
+    flex: none;
+    max-width: none;
+    margin-right: 4px;
+  }
+  .dock.incall .time {
+    font-size: 19px;
+    line-height: 1.1;
+  }
+  .dock.incall .dock-state {
+    display: none;
+  }
+  .dock.incall .dock-goal {
+    font-size: 11.5px;
+    line-height: 1.1;
+  }
+  .dock.incall .dock-goal i {
+    display: none;
+  }
+  /* with the microphone off the state is the one thing to read, so it stays, on three short lines at most, and the clock steps out */
+  .dock.incall.nomic .time {
+    display: none;
+  }
+  .dock.incall.nomic > .dock-time {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    order: -2;
+    margin-left: 12px;
+  }
+  .dock.incall.nomic .dock-state {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    font-size: 11.5px;
+    line-height: 1.2;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+  .dock.incall > .callctl {
+    order: 0;
+    flex: none;
+  }
+  .dock.incall > .marks:not([hidden]) {
+    order: 0;
+    flex: 1 1 0;
+    gap: 4px;
+  }
+  .dock.incall .marks .key {
+    min-height: 44px;
+    padding: 0 4px;
+    font-size: 12.5px;
+  }
+  /* what is being sent: the sentence that says whether the page can be closed, on two lines if it needs them, the figures, and the bar. whether the camera is recorded is on the picture already, so here it is said only when it is alone */
+  .dock.incall.guest > .sendline {
+    order: 0;
+    flex: 1 1 0;
+    min-width: 0;
+    max-height: 44px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 1px;
+    padding: 0 6px;
+  }
+  .dock.incall.guest > .sendline > span {
+    font-size: 11.5px;
+    line-height: 1.1;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .dock.incall.guest > .sendline > .data {
+    font-size: 11px;
+    -webkit-line-clamp: 1;
+  }
+  .dock.incall.guest > .sendline > .vidstate:not(:only-child) {
+    display: none;
+  }
+  .dock.incall.guest > .sendline > span:only-child {
+    line-height: 1.2;
+    -webkit-line-clamp: 3;
+    text-wrap: balance;
+  }
+  .dock.incall.guest > .sendline .count {
+    height: 3px;
+    margin-top: 1px;
+  }
+  .dock.incall > .tools {
+    order: 0;
+    flex: 0 1 auto;
+    margin-left: auto;
+  }
+  .dock.incall .tools > .key,
+  .dock.incall .callctl > .key {
+    flex: none;
+    width: 44px;
+    min-height: 44px;
+    height: 44px;
+    padding: 0;
+    gap: 0;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 0;
+  }
+  .dock.incall .tools > .key .ico,
+  .dock.incall .callctl > .key .ico {
+    width: 21px;
+    height: 21px;
+  }
+  .dock.incall .tools > .key .n {
+    top: 1px;
+    right: 3px;
+    font-size: 10.5px;
+    line-height: 1;
+  }
+}
+/* on a phone on its side the tile keys are round, like upright. a wide label would cover the face */
+@media (orientation: landscape) and (max-height: 500px) {
+  .tile .chip.act {
+    width: 44px;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .tile .chip.act .lbl {
+    display: none;
+  }
+}
+/* the episode a live call records into. in the place of its Delete key, so nothing can delete it from under the call */
+.eps li > .live-chip {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--velo);
+  color: var(--tinta);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.live-chip .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34c759;
+}
+
+/* ---- where a take goes: this device, Google Drive, or nowhere ---- */
+.sheet.takedone {
+  width: min(620px, 100%);
+  display: grid;
+  gap: 20px;
+}
+.td-meta {
+  margin: 6px 0 10px;
+  color: var(--tinta-2);
+  font-size: 14px;
+}
+.td-note {
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+/* three equal choices. the one that went shows a quiet check, the one that deletes is red only in its words */
+.outopts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.outopt {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 132px;
+  padding: 18px 16px 16px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--velo);
+  color: var(--tinta);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--dur-ui) var(--ease), transform var(--dur-ui) var(--ease);
+}
+.outopt:hover:not(:disabled) {
+  background: var(--velo-2);
+}
+.outopt:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.outopt:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.outopt .ico {
+  width: 26px;
+  height: 26px;
+  margin-bottom: auto;
+}
+.outopt b {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.outopt small {
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--tinta-2);
+}
+.outopt.did {
+  background: var(--card);
+  box-shadow: inset 0 0 0 1.5px var(--tinta);
+}
+.outopt.did small {
+  color: var(--tinta);
+  font-weight: 600;
+}
+.outopt.danger b,
+.outopt.danger .ico {
+  color: var(--rojo-txt);
+}
+.outbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--tinta);
+  transform-origin: left;
+  transition: transform 0.4s linear;
+}
+@media (max-width: 560px) {
+  .outopts {
+    grid-template-columns: 1fr;
+  }
+  .outopt {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    column-gap: 14px;
+    row-gap: 2px;
+    align-items: center;
+    padding: 14px 16px;
+  }
+  .outopt .ico {
+    grid-row: span 2;
+    margin: 0;
+  }
+}
+
+/* ---- every take, picked one by one or all at once ---- */
+.sheet.takesheet {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.takehead {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: -6px;
+}
+.takelist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.takelist li {
+  display: grid;
+  grid-template-columns: minmax(170px, auto) 1fr;
+  gap: 10px 16px;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--velo);
+  transition: box-shadow var(--dur-ui) var(--ease), background var(--dur-ui) var(--ease);
+}
+.takelist li.on {
+  background: var(--card);
+  box-shadow: inset 0 0 0 1.5px var(--tinta);
+}
+.takepick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  min-height: 44px;
+}
+.takepick input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--tinta);
+}
+.takepick span {
+  display: grid;
+  gap: 2px;
+}
+.takepick small {
+  font-size: 12.5px;
+  color: var(--tinta-2);
+}
+.takefiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.takefiles .key {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  height: auto;
+  min-height: 48px;
+  padding: 7px 14px;
+  text-align: left;
+  background: var(--card);
+}
+.takefiles .key small {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.7;
+}
+.takelist .novideo {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 13.5px;
+}
+/* the actions for what is picked stay at the bottom of the sheet, in sight while the list scrolls */
+.sheet.takesheet {
+  --sp: clamp(22px, 3vw, 32px);
+}
+.takebar {
+  position: sticky;
+  bottom: calc(var(--sp) * -1);
+  margin: 0 calc(var(--sp) * -1) calc(var(--sp) * -1);
+  padding: 14px var(--sp) 18px;
+  background: var(--card);
+  border-top: 1px solid var(--raya);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+.takecount {
+  flex: 1 1 100%;
+  font-size: 13.5px;
+  color: var(--tinta-2);
+}
+.takeacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.takeacts .key .ico {
+  width: 18px;
+  height: 18px;
+  margin-right: 6px;
+}
+.key.danger {
+  color: var(--rojo-txt);
+}
+@media (max-width: 560px) {
+  .takelist li {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  /* two files side by side. a long name wraps inside its own button */
+  .takefiles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .takefiles .key {
+    min-width: 0;
+    white-space: normal;
+  }
+  /* the three actions share one row, Done gets its own */
+  .takeacts {
+    flex: 1 1 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    grid-auto-flow: column;
+  }
+  .takeacts .key {
+    min-width: 0;
+    padding: 0 8px;
+    font-size: 14px;
+    justify-content: center;
+  }
+  .takeacts .key .ico {
+    display: none;
+  }
+  .takebar > .key.solid {
+    flex: 1 1 100%;
+  }
+  .takebar > span:empty {
+    display: none;
+  }
+
+}
+
+/* ---- files going to Google Drive. small, at the top, over everything ---- */
+.drivestatus {
+  position: fixed;
+  top: max(env(safe-area-inset-top), 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 32px);
+  padding: 8px 10px 8px 14px;
+  min-height: 44px;
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: var(--lift-2);
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+  animation: fade var(--dur-ui) var(--ease);
+}
+.drivestatus .ico {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.drivestatus span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 4px;
+}
+.drivestatus .key {
+  min-height: 34px;
+  padding: 0 14px;
+  font-size: 13.5px;
+}
+.drivestatus i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--tinta);
+  transform-origin: left;
+  transition: transform 0.4s linear;
+}
+
+/* ---- background: three choices in one row ---- */
+.fxpick {
+  display: grid;
+  gap: 6px;
+}
+.fxpick small {
+  min-height: 0;
+  font-size: 13px;
+}
+.fxpick small:empty {
+  display: none;
+}
+.seg {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--velo);
+}
+.seg button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tinta-2);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--dur-ui) var(--ease), color var(--dur-ui) var(--ease);
+}
+.seg button[aria-checked='true'] {
+  background: var(--card);
+  color: var(--tinta);
+  box-shadow: 0 1px 4px rgb(20 20 40 / 0.12);
+}
+.seg button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+/* the two legal pages, quiet at the end of the library */
+.legal {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  margin: 18px 0 4px;
+  font-size: 13px;
+}
+.legal a {
+  color: var(--tinta-2);
+  text-decoration: none;
+}
+.legal a:hover {
+  color: var(--tinta);
+  text-decoration: underline;
+}

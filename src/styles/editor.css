@@ -1,0 +1,360 @@
+.editor {
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.timeline {
+  display: grid;
+  min-height: 0;
+  position: relative;
+}
+.timeline > .lanehead + .lanehead {
+  border-top: 1px solid var(--raya);
+}
+.timeline > .zoombar {
+  border-bottom: 1px solid var(--raya);
+}
+.wave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  display: block;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.lanehead {
+  position: relative;
+  pointer-events: none;
+  padding: 2px var(--margin) 0;
+  min-height: 0;
+}
+.timeline > .lanehead:nth-child(3) {
+  padding-top: 24px;
+}
+.zoombar {
+  pointer-events: none;
+}
+.zoombar .zoom {
+  pointer-events: auto;
+  position: absolute;
+  z-index: 2;
+  bottom: 10px;
+  right: var(--margin);
+  background: var(--papel);
+}
+
+.head {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding-right: 10px;
+  background: var(--papel);
+  text-align: left;
+}
+.head .voice {
+  width: auto;
+}
+/* the transport on one line, what can be done at the playhead or with the selection on the next. nothing changes place when a selection appears */
+.dock.edit {
+  /* the tools keep one line. a long state line under the clock wraps in the room that is left */
+  grid-template-columns: fit-content(46%) auto minmax(max-content, 1fr);
+  grid-template-areas: 'time rec tools' 'acts acts acts';
+}
+.dock.edit .tools {
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+.dock.edit .time {
+  color: var(--tinta);
+  min-width: 5.2ch;
+}
+.dock .acts {
+  grid-area: acts;
+  display: flex;
+  gap: 6px 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  min-width: 0;
+  min-height: 44px;
+}
+/* a label and its two nudge keys are one thing. they never part */
+.nudge-set {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  white-space: nowrap;
+}
+.dock .acts .clear {
+  margin-left: auto;
+}
+/* the hint keeps a readable measure. when the line has no room for that it takes a line of its own */
+.dock .acts .keys {
+  flex: 1 1 260px;
+  min-width: 220px;
+  margin-left: 8px;
+  text-align: right;
+}
+.nudges,
+.zoom {
+  display: inline-flex;
+}
+.nudges .key,
+.zoom .key {
+  border-radius: 0;
+  margin-left: -1px;
+  padding: 0 12px;
+  min-width: 46px;
+  font-variant-numeric: tabular-nums;
+}
+.nudges .key:first-child,
+.zoom .key:first-child {
+  border-radius: var(--r) 0 0 var(--r);
+  margin-left: 0;
+}
+.nudges .key:last-child,
+.zoom .key:last-child {
+  border-radius: 0 var(--r) var(--r) 0;
+}
+.playbtn {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 1.5px solid var(--tinta);
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: background var(--dur-ui) var(--ease);
+}
+.playbtn span {
+  width: 24px;
+  height: 26px;
+  background: var(--tinta);
+  clip-path: polygon(8% 0, 100% 50%, 8% 100%);
+  margin-left: 4px;
+}
+.playbtn.on span {
+  clip-path: polygon(8% 4%, 38% 4%, 38% 96%, 8% 96%, 8% 4%, 62% 4%, 92% 4%, 92% 96%, 62% 96%, 62% 4%);
+  margin-left: 0;
+}
+.playbtn:active {
+  background: var(--velo-2);
+}
+.changes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.changes li {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) auto auto auto;
+  gap: 6px;
+  align-items: center;
+  padding: 5px 0;
+  border-top: 1px solid var(--raya);
+  font-weight: 520;
+}
+.changes li.off .data,
+.changes li.off .legend {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+.changes .key {
+  padding: 0 11px;
+  font-size: 14px;
+}
+@media (max-width: 1080px) {
+  .dock.edit {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'time rec' 'acts acts' 'tools tools';
+  }
+  .dock.edit .tools {
+    justify-content: flex-start;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 560px) {
+  /* a phone: the two ends of the selection side by side, each label over its keys, then the two things to do with it */
+  .dock .acts.sel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 10px;
+  }
+  .dock .acts.sel .nudge-set {
+    order: -1;
+    display: grid;
+    gap: 2px;
+  }
+  .dock .acts.sel .nudges .key {
+    flex: 1;
+  }
+  .dock .acts.sel .clear {
+    margin-left: 0;
+  }
+  .dock .acts .keys {
+    display: none;
+  }
+  /* undo and redo share a line, the three sheets share the next and fill it */
+  .dock.edit .tools {
+    gap: 6px;
+  }
+  .dock.edit .tools .key {
+    flex: 1 1 auto;
+    padding: 0 8px;
+    font-size: 14px;
+  }
+  .dock.edit .tools .key.quiet {
+    flex: 1 1 40%;
+  }
+}
+@media (max-width: 640px) {
+  /* when and what on the first line, the keys in equal columns on the second */
+  .changes li {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    padding: 8px 0;
+  }
+  .changes li > .data {
+    grid-column: 1 / span 2;
+  }
+  .changes li > .legend {
+    grid-column: 3 / -1;
+    text-align: right;
+  }
+  .changes li > .key {
+    grid-column: span 2;
+    padding: 0 4px;
+  }
+  .changes li > .key:nth-child(3):nth-last-child(2),
+  .changes li > .key:nth-child(4):last-child {
+    grid-column: span 3;
+  }
+}
+
+/* publish */
+.pub {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+.pub > * {
+  min-height: 0;
+}
+.pub > * + * {
+  border-left: 1px solid var(--raya);
+}
+.pub .col {
+  display: grid;
+  gap: var(--gap);
+  align-content: start;
+  padding-block: clamp(18px, 3.4vh, 30px) 36px;
+}
+.cover {
+  width: 124px;
+  height: 124px;
+  border: 1px solid var(--raya);
+  border-radius: var(--r);
+  object-fit: cover;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  flex: none;
+}
+.pub-length {
+  font-size: clamp(44px, 6vw, 76px);
+  font-weight: 520;
+  font-stretch: 78%;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+.pieces {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.piece {
+  border-top: 1px solid var(--raya);
+  padding: 13px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 14px;
+  align-items: center;
+}
+.piece:last-child {
+  border-bottom: 1px solid var(--raya);
+}
+.piece h3 {
+  font-size: 18px;
+  font-weight: 640;
+  letter-spacing: -0.018em;
+  line-height: 1.2;
+}
+.piece p {
+  font-size: 14px;
+  line-height: 1.38;
+}
+.piece .acts {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  grid-row: 1 / span 3;
+  grid-column: 2;
+  max-width: 320px;
+}
+.piece .bar {
+  grid-column: 1;
+  height: 2px;
+  background: var(--raya);
+  overflow: hidden;
+  margin-top: 6px;
+}
+.piece .bar i {
+  display: block;
+  height: 100%;
+  background: var(--tinta);
+  transform-origin: left;
+}
+.chapters {
+  display: grid;
+  gap: 6px;
+}
+.chapter {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  font-weight: 520;
+}
+@media (orientation: portrait), (max-width: 860px) {
+  .pub {
+    display: block;
+    overflow-y: auto;
+  }
+  .pub .scroll {
+    height: auto;
+    overflow: visible;
+  }
+  .pub > * + * {
+    border-left: 0;
+    border-top: 1px solid var(--raya);
+  }
+  .piece {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .piece .acts {
+    grid-row: auto;
+    grid-column: 1;
+    justify-content: flex-start;
+    margin-top: 8px;
+    max-width: none;
+  }
+}
